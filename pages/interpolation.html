@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interpolation Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Interpolation Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 4</span>
+        <h1><span class="grad">Interpolation 橡皮筋曲线</span></h1>
+        <p>拖动点、增加噪声和 outlier，观察 Lagrange 和 Least Squares 的差别。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Show</label><select id="intShow"><option value="both">Lagrange + Least Squares</option><option value="lag">Lagrange only</option><option value="ls">Least Squares only</option></select>
+      <label>Noise: <b id="intNoiseL">0</b></label><input id="intNoise" type="range" min="0" max="120" value="0">
+      <div class="btn-row"><button class="btn primary" id="addOutlier">Add outlier</button><button class="btn" id="resetInterp">Reset</button></div>
+      <div class="summary">直接拖动画布中的点。紫线必须追着所有点走，绿线只看整体趋势。</div>
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Drag Points</h3><div class="legend"><span style="color:var(--purple)">Lagrange</span><span style="color:var(--green)">Least Squares</span></div></div>
+      <canvas id="intCanvas" width="900" height="500"></canvas>
+      <div class="stats three" id="intStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner">
+      <h3>观察卡片</h3>
+      <div class="mini"><b>What you see</b><span>Lagrange 穿过所有点；Least Squares 不一定穿点。</span></div>
+      <div class="mini"><b>Why it happens</b><span>Interpolation 要 exact pass through；least squares 要 minimize total error。</span></div>
+      <div class="mini"><b>Memory line</b><span>Interpolation follows points; least squares follows trend.</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/interpolation.js"></script>
+</body>
+</html>

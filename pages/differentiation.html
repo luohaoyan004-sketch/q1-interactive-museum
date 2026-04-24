@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Differentiation Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Differentiation Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 7</span>
+        <h1><span class="grad">Differentiation 斜率探针</span></h1>
+        <p>用附近点的割线斜率近似当前切线斜率。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Method</label><select id="diffMethod"><option value="forward">Forward difference</option><option value="backward">Backward difference</option><option value="centered">Centered difference</option><option value="second">Second derivative</option></select>
+      <label>xᵢ: <b id="diffXL">3</b></label><input id="diffX" type="range" min=".6" max="5.4" step=".01" value="3">
+      <label>h: <b id="diffHL">0.5</b></label><input id="diffH" type="range" min=".08" max="1.2" step=".01" value=".5">
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Slope Probe</h3><div class="legend"><span style="color:var(--yellow)">secant</span><span style="color:var(--blue)">tangent</span><span style="color:var(--red)">error gap</span></div></div>
+      <canvas id="diffCanvas" width="900" height="500"></canvas>
+      <div class="stats three" id="diffStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner"><h3>观察卡片</h3>
+      <div class="mini"><b>Forward</b><span>只向右看：xi 到 xi+h。</span></div>
+      <div class="mini"><b>Backward</b><span>只向左看：xi-h 到 xi。</span></div>
+      <div class="mini"><b>Centered</b><span>左右都看，因此更平衡。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/differentiation.js"></script>
+</body>
+</html>

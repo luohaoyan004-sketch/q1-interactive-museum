@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODE Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>ODE Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 11</span>
+        <h1><span class="grad">ODE Walking 沿斜率走路</span></h1>
+        <p>看见 Euler 如何沿斜率一步步走，Taylor 如何额外考虑弯曲。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Method</label><select id="odeMethod"><option value="explicit">Explicit Euler</option><option value="implicit">Implicit Euler</option><option value="taylor">Taylor 2nd order</option></select>
+      <label>h: <b id="odeHL">0.2</b></label><input id="odeH" type="range" min="0.05" max="0.6" step="0.01" value="0.2">
+      <label>a in y'=-ay: <b id="odeAL">1</b></label><input id="odeA" type="range" min="0.2" max="3" step="0.01" value="1">
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Slope Walking</h3><div class="legend"><span style="color:var(--blue)">exact</span><span style="color:var(--green)">numerical</span><span style="color:var(--red)">error gap</span></div></div>
+      <canvas id="odeCanvas" width="900" height="500"></canvas>
+      <div class="stats three" id="odeStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner"><h3>观察卡片</h3>
+      <div class="formula">Explicit Euler: yₙ₊₁ = yₙ + h f(xₙ,yₙ)</div>
+      <div class="formula">Implicit Euler: yₙ₊₁ = yₙ + h f(xₙ₊₁,yₙ₊₁)</div>
+      <div class="mini"><b>Memory line</b><span>Euler 跟着斜率走，Taylor 还考虑弯曲。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/ode.js"></script>
+</body>
+</html>

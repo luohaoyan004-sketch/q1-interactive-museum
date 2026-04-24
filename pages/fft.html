@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFT Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>FFT Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 12</span>
+        <h1><span class="grad">FFT Split Tree 分裂树</span></h1>
+        <p>看见 DFT 如何不断拆成 even 和 odd 小问题。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>N points</label><select id="fftN"><option value="8">8</option><option value="16" selected>16</option><option value="32">32</option></select>
+      <label>Split level: <b id="fftLevelL">0</b></label><input id="fftLevel" type="range" min="0" max="4" value="0">
+      <div class="btn-row"><button class="btn primary" id="fftNext">Split more</button><button class="btn" id="fftReset">Reset</button></div>
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>DFT → FFT Recursive Split</h3><div class="legend"><span style="color:var(--blue)">even</span><span style="color:var(--purple)">odd</span><span style="color:var(--yellow)">cost</span></div></div>
+      <canvas id="fftCanvas" width="900" height="500"></canvas>
+      <div class="stats three" id="fftStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner"><h3>观察卡片</h3>
+      <div class="mini"><b>What you see</b><span>一个大 DFT 被拆成 even 和 odd 两个小 DFT，再继续递归拆分。</span></div>
+      <div class="mini"><b>Why it matters</b><span>直接 DFT 是 O(N²)，FFT 通过分治降到 O(N log N)。</span></div>
+      <div class="mini"><b>Memory line</b><span>FFT 快，是因为把大 DFT 拆成 even / odd 小 DFT。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/fft.js"></script>
+</body>
+</html>

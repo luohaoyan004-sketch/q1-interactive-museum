@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Equations Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Linear Equations Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 10</span>
+        <h1><span class="grad">Linear Equations 迭代机器</span></h1>
+        <p>左右对比 Jacobi 和 Gauss-Seidel：旧值什么时候被新值替代。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Iteration steps: <b id="linStepsL">0</b></label><input id="linSteps" type="range" min="0" max="20" value="0">
+      <label>View</label><select id="linView"><option value="iter">Jacobi vs Gauss-Seidel</option><option value="lu">LU decomposition blocks</option></select>
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Iteration / LU Visualizer</h3><div class="legend"><span style="color:gray">old</span><span style="color:var(--green)">new</span><span style="color:var(--purple)">matrix structure</span></div></div>
+      <canvas id="linCanvas" width="900" height="500"></canvas>
+      <div class="stats" id="linStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner"><h3>观察卡片</h3>
+      <div class="mini"><b>Jacobi</b><span>这一轮所有新值都用上一轮旧值。</span></div>
+      <div class="mini"><b>Gauss-Seidel</b><span>新值算出来马上用于后续计算。</span></div>
+      <div class="mini"><b>LU</b><span>A=LU，先解 Ly=b，再解 Ux=y。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/linear.js"></script>
+</body>
+</html>

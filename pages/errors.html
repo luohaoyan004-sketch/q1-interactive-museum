@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error Valley Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Error Valley Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 2</span>
+        <h1><span class="grad">Error Valley 误差山谷</span></h1>
+        <p>拖动 h，观察 round-off 和 truncation 两只怪兽如何此消彼长。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Step size h: <b id="errHL">0.1</b></label><input id="errH" type="range" min="-4" max="0" step="0.01" value="-1">
+      <label>Machine precision ε: <b id="errEpsL">1e-5</b></label><input id="errEps" type="range" min="-8" max="-2" step="0.01" value="-5">
+      <label>Curvature: <b id="errCurvL">1</b></label><input id="errCurv" type="range" min="0.3" max="5" step="0.01" value="1">
+      <label>Operation count: <b id="errOpsL">40</b></label><input id="errOps" type="range" min="5" max="180" value="40">
+      <div class="btn-row"><button class="btn primary" id="errBest">Go best h</button><button class="btn" id="errReset">Reset</button></div>
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>U-shaped Total Error</h3><div class="legend"><span style="color:var(--blue)">round-off</span><span style="color:var(--red)">truncation</span><span style="color:var(--green)">total</span></div></div>
+      <canvas id="errCanvas" width="900" height="470"></canvas>
+      <div class="stats" id="errStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner">
+      <h3>观察卡片</h3>
+      <div class="mini"><b>What you see</b><span id="errSee">h 太大时 truncation 主导；h 太小时 round-off 主导。</span></div>
+      <div class="mini"><b>Why it happens</b><span>小 h 会增加计算次数，有限精度误差会累积；大 h 会让近似太粗。</span></div>
+      <div class="mini"><b>Memory line</b><span>h 小不一定最好，总误差需要平衡。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/errors.js"></script>
+</body>
+</html>

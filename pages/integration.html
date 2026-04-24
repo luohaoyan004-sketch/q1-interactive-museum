@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integration Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Integration Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 6</span>
+        <h1><span class="grad">Integration 面积积木</span></h1>
+        <p>看见梯形法和 Simpson 3/8 如何用简单形状逼近曲线面积。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Function</label><select id="areaFunc"><option value="sin">sin(x)+2</option><option value="quad">0.18x²+1</option><option value="log">ln(x+1)+1</option></select>
+      <label>Method</label><select id="areaMethod"><option value="trap">Trapezoidal</option><option value="simp">Simpson 3/8</option></select>
+      <label>Segments n: <b id="areaNL">9</b></label><input id="areaN" type="range" min="3" max="36" step="1" value="9">
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Area Blocks</h3><div class="legend"><span style="color:var(--green)">approx area</span><span style="color:var(--blue)">exact curve</span><span style="color:var(--yellow)">weights</span></div></div>
+      <canvas id="areaCanvas" width="900" height="500"></canvas>
+      <div class="stats" id="areaStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner"><h3>观察卡片</h3>
+      <div class="formula">Trapezoidal: h/2[f0 + 2Σfi + fn]</div>
+      <div class="formula">Simpson 3/8: 3h/8[f0 + 3f1 + 3f2 + f3]</div>
+      <div class="mini"><b>Memory line</b><span>梯形法用直边拼面积，Simpson 3/8 每 3 段拼一个弯曲块。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/integration.js"></script>
+</body>
+</html>

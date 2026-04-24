@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stability Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <style>
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    main.wrap {
+      padding-top: 12px;
+      padding-bottom: 36px;
+    }
+
+    .hero.small {
+      margin-bottom: 14px;
+      padding: 6px 0 2px;
+    }
+
+    .hero.small .eyebrow {
+      font-size: 12px;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .hero.small h1 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.05;
+    }
+
+    .hero.small p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.35;
+      opacity: 0.78;
+    }
+
+    .lab {
+      min-height: auto;
+    }
+
+    .lab-shell {
+      min-height: auto;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr) 230px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card .inner {
+      min-height: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control .inner h3,
+    .observe .inner h3,
+    .visual-top h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .control label {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .control input[type="range"] {
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .legend span {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      white-space: nowrap;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .machine {
+      min-width: 0;
+      padding: 14px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .machine-title {
+      margin: 0 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1.02;
+    }
+
+    .machine-title .en {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .machine-title .cn {
+      font-size: 12px;
+      font-weight: 650;
+      color: rgba(235,241,255,.58);
+      letter-spacing: .02em;
+    }
+
+    .machine-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(235,241,255,.68);
+      line-height: 1.35;
+    }
+
+    .ill-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .ill-box {
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(0,0,0,.16);
+      border: 1px solid rgba(255,255,255,.07);
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ill-box .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(235,241,255,.54);
+    }
+
+    .ill-box .sub {
+      font-size: 11px;
+      color: rgba(235,241,255,.46);
+      margin-top: 2px;
+    }
+
+    .ill-value {
+      width: max-content;
+      min-width: 76px;
+      height: 54px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 850;
+      color: #eef3ff;
+      background: #04102b;
+      border: 1px solid rgba(120,160,255,.22);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+      white-space: nowrap;
+    }
+
+    .ill-core {
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      min-height: 88px;
+    }
+
+    .ill-core::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(106,155,255,.24);
+      opacity: .55;
+    }
+
+    .ill-core::after {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(106,155,255,.18);
+      opacity: .45;
+    }
+
+    .ill-core .core-word {
+      position: relative;
+      z-index: 1;
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      color: #f0f4ff;
+      line-height: 1.02;
+    }
+
+    .ill-core .core-tip {
+      position: relative;
+      z-index: 1;
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(235,241,255,.56);
+    }
+
+    .ill-result {
+      grid-column: 1 / -1;
+      position: relative;
+      border-radius: 18px;
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(255,214,92,.08), rgba(255,214,92,.03));
+      border: 1px solid rgba(255,214,92,.14);
+      overflow: hidden;
+    }
+
+    .ill-result::before,
+    .ill-result::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(255,214,92,.18);
+      pointer-events: none;
+    }
+
+    .ill-result::before {
+      width: 90px;
+      height: 90px;
+      right: -14px;
+      top: -14px;
+    }
+
+    .ill-result::after {
+      width: 130px;
+      height: 130px;
+      right: -34px;
+      top: -34px;
+      opacity: .6;
+    }
+
+    .ill-result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ill-result-top .left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ill-result-top .big-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255,241,194,.68);
+    }
+
+    .ill-result-top .big-sub {
+      font-size: 12px;
+      color: rgba(255,241,194,.56);
+    }
+
+    .ill-arrow {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffd85c;
+      line-height: 1;
+    }
+
+    .ill-value.big {
+      min-width: 104px;
+      height: 60px;
+      font-size: 21px;
+      background: #0a1633;
+      border: 1px solid rgba(255,214,92,.24);
+    }
+
+    .ill-scale {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .ill-scale span {
+      font-size: 11px;
+      color: rgba(255,255,255,.5);
+      white-space: nowrap;
+    }
+
+    .ill-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+
+    .ill-fill {
+      width: 88%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5ba8ff, #ffd85c);
+    }
+
+    .machine canvas {
+      width: 100%;
+      max-width: 100%;
+      height: 112px;
+      display: block;
+      border-radius: 16px;
+      background: rgba(0,0,0,.12);
+    }
+
+    #stabCanvas {
+      width: 100%;
+      max-width: 100%;
+      height: 340px !important;
+      display: block;
+      border-radius: 18px;
+      background: rgba(0,0,0,.10);
+      margin-top: 16px !important;
+    }
+
+    .stats.three {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    #stabStats {
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .observe {
+      position: sticky;
+      top: 88px;
+      align-self: start;
+    }
+
+    .observe .mini {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .observe .mini b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      line-height: 1.2;
+    }
+
+    .observe .mini span {
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(235,241,255,.72);
+      display: block;
+    }
+
+    @media (max-width: 1280px) {
+      .lab-shell {
+        grid-template-columns: 220px minmax(0, 1fr) 210px;
+        gap: 12px;
+      }
+
+      .card .inner {
+        padding: 14px;
+      }
+
+      .machine {
+        padding: 12px;
+      }
+
+      .machine-title .en {
+        font-size: 17px;
+      }
+
+      #stabCanvas {
+        height: 320px !important;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .lab-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .observe {
+        display: block;
+        position: static;
+      }
+
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+
+      .stats.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .stats.three {
+        grid-template-columns: 1fr;
+      }
+
+      #stabCanvas {
+        height: 300px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Stability Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 3</span>
+        <h1><span class="grad">Stability / Convergence / Ill-conditioning</span></h1>
+        <p>Use three machines to distinguish three concepts that are easy to confuse.</p>
+      </div>
+    </section>
+
+    <section class="lab">
+      <div class="lab-shell">
+
+        <aside class="card control">
+          <div class="inner">
+            <h3>控制面板</h3>
+
+            <label>Input perturbation Δinput: <b id="stabPertL">0.010</b></label>
+            <input id="stabPert" type="range" min="0" max="0.1" step="0.001" value="0.01">
+
+            <label>Condition factor: <b id="stabCondL">20</b></label>
+            <input id="stabCond" type="range" min="1" max="120" value="20">
+
+            <label>Algorithm amplification: <b id="stabAmpL">0.80</b></label>
+            <input id="stabAmp" type="range" min="0.2" max="1.8" step="0.01" value="0.8">
+
+            <label>Iterations: <b id="stabIterL">8</b></label>
+            <input id="stabIter" type="range" min="0" max="22" value="8">
+          </div>
+        </aside>
+
+        <section class="card">
+          <div class="inner">
+            <div class="visual-top">
+              <h3>Three Machines</h3>
+              <div class="legend">
+                <span>problem sensitivity</span>
+                <span>error propagation</span>
+                <span>approach exact</span>
+              </div>
+            </div>
+
+            <div class="three-col">
+
+              <div class="machine">
+                <h3 class="machine-title">
+                  <span class="en">Ill-conditioning</span>
+                  <span class="cn">问题敏感性</span>
+                </h3>
+
+                <div class="ill-card">
+                  <div class="ill-box">
+                    <div>
+                      <div class="tag">Small input</div>
+                      <div class="sub">tiny perturbation</div>
+                    </div>
+                    <div class="ill-value" id="illIn">0.01</div>
+                  </div>
+
+                  <div class="ill-box ill-core">
+                    <div class="core-word">Sensitive<br>Problem</div>
+                    <div class="core-tip">small cause → big response</div>
+                  </div>
+
+                  <div class="ill-result">
+                    <div class="ill-result-top">
+                      <div class="left">
+                        <div class="big-tag">Huge output</div>
+                        <div class="big-sub">tiny input becomes large output</div>
+                      </div>
+                      <div class="ill-arrow">↗</div>
+                      <div class="ill-value big" id="illOut">large</div>
+                    </div>
+
+                    <div class="ill-scale">
+                      <span>mild</span>
+                      <div class="ill-track"><div class="ill-fill"></div></div>
+                      <span>extreme</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="machine-note">
+                  Drag <b>Condition factor</b> to see how a tiny change can trigger a huge output change.
+                </div>
+              </div>
+
+              <div class="machine">
+                <h3 class="machine-title">
+                  <span class="en">Stability</span>
+                  <span class="cn">算法稳定性</span>
+                </h3>
+                <canvas id="stabMini" width="280" height="120"></canvas>
+                <div class="machine-note">
+                  Stable methods keep numerical error under control instead of amplifying it.
+                </div>
+              </div>
+
+              <div class="machine">
+                <h3 class="machine-title">
+                  <span class="en">Convergence</span>
+                  <span class="cn">结果收敛性</span>
+                </h3>
+                <canvas id="convMini" width="280" height="120"></canvas>
+                <div class="machine-note">
+                  A convergent method makes the approximation approach the exact solution.
+                </div>
+              </div>
+
+            </div>
+
+            <canvas id="stabCanvas" width="900" height="340"></canvas>
+            <div class="stats three" id="stabStats"></div>
+          </div>
+        </section>
+
+        <aside class="card observe">
+          <div class="inner">
+            <h3>观察卡片</h3>
+
+            <div class="mini">
+              <b>Ill-conditioning</b>
+              <span>问题本身敏感：input 小变，output 大变。</span>
+            </div>
+
+            <div class="mini">
+              <b>Stability</b>
+              <span>算法会不会放大误差。</span>
+            </div>
+
+            <div class="mini">
+              <b>Convergence</b>
+              <span>近似解能否逐步靠近真解。</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/stability.js"></script>
+</body>
+</html>

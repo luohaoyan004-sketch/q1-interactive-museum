@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Continuity Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Continuity Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 5</span>
+        <h1><span class="grad">Continuity 道路连接器</span></h1>
+        <p>用两段道路和一辆小车理解 C0 / C1 / C2。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Continuity level</label><select id="contLevel"><option value="0">C0: position only</option><option value="1">C1: position + slope</option><option value="2">C2: position + slope + curvature</option><option value="3">C3: extra smooth</option></select>
+      <label>Car position: <b id="carPosL">0</b></label><input id="carPos" type="range" min="-4" max="4" step="0.01" value="0">
+      <div class="btn-row"><button class="btn primary" id="playCar">Play car</button><button class="btn" id="resetContinuity">Reset</button></div>
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Road Connection</h3><div class="legend"><span style="color:var(--yellow)">left road</span><span style="color:var(--blue)">right road</span></div></div>
+      <canvas id="contCanvas" width="900" height="480"></canvas>
+      <div class="stats three" id="contStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner"><h3>观察卡片</h3>
+      <div class="mini"><b>What you see</b><span id="contSee">C0 接上但可能有尖角。</span></div>
+      <div class="mini"><b>Why it happens</b><span>C1 要斜率也连续；C2 要弯曲程度也连续。</span></div>
+      <div class="mini"><b>Memory line</b><span>C0 接上，C1 不尖，C2 更顺。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/continuity.js"></script>
+</body>
+</html>

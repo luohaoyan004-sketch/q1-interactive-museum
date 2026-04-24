@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimization Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <style>
+    .opt-local-fix .lab-shell {
+      grid-template-columns: minmax(260px, 300px) minmax(560px, 1fr) minmax(280px, 340px);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .opt-local-fix .card .inner {
+      overflow: hidden;
+    }
+
+    .opt-local-fix canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 22px;
+    }
+
+    .opt-local-fix .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .opt-local-fix .stats span {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid rgba(150, 170, 210, 0.22);
+      border-radius: 18px;
+      background: rgba(8, 14, 30, 0.48);
+      color: rgba(226, 232, 255, 0.72);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .opt-local-fix .stats b {
+      display: block;
+      margin-top: 6px;
+      color: #f3f7ff;
+      font-size: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .opt-local-fix .mini span {
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1200px) {
+      .opt-local-fix .lab-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .opt-local-fix .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span> Q1 Interactive Museum
+      </a>
+
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">Lab 9 <b>Optimization Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap opt-local-fix">
+
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 9</span>
+        <h1><span class="grad">Optimization Search Visualizer</span></h1>
+        <p>用更准确的图像区分：二维搜索、一维区间搜索、抛物线插值和随机接受机制。</p>
+      </div>
+    </section>
+
+    <section class="lab">
+      <div class="lab-shell">
+
+        <aside class="card control">
+          <div class="inner">
+            <h3>控制面板</h3>
+
+            <label>Method</label>
+            <select id="optMethod">
+              <option value="ascent">Steepest Ascent</option>
+              <option value="anneal">Simulated Annealing</option>
+              <option value="golden">Golden Section</option>
+              <option value="quad">Quadratic Interpolation</option>
+            </select>
+
+            <label>
+              Step scale / Temperature:
+              <b id="optScaleL">1.00</b>
+            </label>
+            <input
+              id="optScale"
+              type="range"
+              min="0.02"
+              max="2"
+              step="0.01"
+              value="1"
+            />
+
+            <div class="btn-row">
+              <button class="btn primary" id="optStep">Step</button>
+              <button class="btn" id="optReset">Reset</button>
+            </div>
+
+            <div class="mini">
+              <b>数学核心</b>
+              <span id="optMathNote">
+                最速上升法沿着梯度方向移动，也就是函数值上升最快的方向。
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="card">
+          <div class="inner">
+
+            <div class="visual-top">
+              <h3 id="optVisualTitle">2D Contour View</h3>
+
+              <div class="legend">
+                <span style="color:var(--green)">当前点 / 已接受</span>
+                <span style="color:var(--yellow)">梯度 / 搜索区间</span>
+                <span style="color:var(--red)">候选点 / 被拒绝</span>
+              </div>
+            </div>
+
+            <canvas id="optCanvas" width="900" height="500"></canvas>
+
+            <div class="stats" id="optStats">
+              <span>method <b id="optStatMethod">ascent</b></span>
+              <span id="optStatLabelA">x <b id="optStatA">-</b></span>
+              <span id="optStatLabelB">f(x) <b id="optStatB">-</b></span>
+              <span>mode <b id="optStatMode">2D</b></span>
+            </div>
+
+          </div>
+        </section>
+
+        <aside class="card observe">
+          <div class="inner">
+            <h3>观察卡片</h3>
+
+            <div class="mini">
+              <b id="optMethodTitle">Steepest Ascent</b>
+              <span id="optMethodExplain">
+                最速上升法从当前点出发，沿着梯度方向前进。梯度方向表示函数值上升最快的方向。
+              </span>
+            </div>
+
+            <div class="mini">
+              <b>重要区别</b>
+              <span id="optDifference">
+                最速上升法和模拟退火更适合画成二维等高线图；黄金分割法和二次插值法是一维搜索方法，应该画成一条函数曲线。
+              </span>
+            </div>
+
+            <div class="mini">
+              <b>怎么看图</b>
+              <span id="optHowToRead">
+                绿色点是当前位置，黄色箭头表示梯度方向。每一步应该让点移动到更高的等高线附近。
+              </span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/optimization.js"></script>
+</body>
+</html>

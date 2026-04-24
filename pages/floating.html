@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Point Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Floating Point Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 1</span>
+        <h1><span class="grad">Floating Point 数字压缩机</span></h1>
+        <p>看见十进制小数如何变成 sign / exponent / mantissa，以及 representation error 如何出现。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="lab-shell">
+    <aside class="card control"><div class="inner">
+      <h3>控制面板</h3>
+      <label>Decimal number</label><input id="fpVal" type="number" step="any" value="-25.16">
+      <label>Mantissa bits: <b id="fpMantL">12</b></label><input id="fpMant" type="range" min="4" max="20" value="12">
+      <label>Exponent bits: <b id="fpExpL">4</b></label><input id="fpExp" type="range" min="3" max="8" value="4">
+      <label>Bias: <b id="fpBiasL">7</b></label><input id="fpBias" type="range" min="0" max="31" value="7">
+      <label>Rounding mode</label><select id="fpRound"><option value="chop">chop / truncate</option><option value="round">round to nearest</option></select>
+      <div class="btn-row"><button class="btn primary" id="fpHidden">Hidden bit: ON</button><button class="btn" id="fpReset">Reset</button></div>
+      <div class="summary">拖动 mantissa bits，观察红色误差距离变短；拖动 exponent bits，观察 range 改变但 precision 不一定提高。</div>
+    </div></aside>
+    <section class="card"><div class="inner">
+      <div class="visual-top"><h3>Compression Pipeline</h3><div class="legend"><span style="color:var(--red)">sign</span><span style="color:var(--blue)">exponent</span><span style="color:var(--green)">mantissa</span></div></div>
+      <div class="pipeline" id="fpPipe"></div>
+      <canvas id="fpCanvas" width="900" height="360"></canvas>
+      <div class="bits" id="fpBits"></div>
+      <div class="stats" id="fpStats"></div>
+    </div></section>
+    <aside class="card observe"><div class="inner">
+      <h3>观察卡片</h3>
+      <div class="mini"><b>What you see</b><span>mantissa 越长，stored value 越接近 original。</span></div>
+      <div class="mini"><b>Why it happens</b><span>小数的二进制展开可能无限长，mantissa 只能保存有限位，所以会被截断或四舍五入。</span></div>
+      <div class="mini"><b>Memory line</b><span>sign 管正负，exponent 管范围，mantissa 管精度。</span></div>
+    </div></aside>
+  </div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/floating.js"></script>
+</body>
+</html>

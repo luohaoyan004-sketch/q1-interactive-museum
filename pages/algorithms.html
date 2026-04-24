@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithms Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span> Q1 Interactive Museum</a>
+      <div class="chips">
+        <a class="chip" href="../index.html">← Back to Map</a>
+        <span class="chip">当前展厅 <b>Algorithms Lab</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero small">
+      <div>
+        <span class="eyebrow">Lab 8</span>
+        <h1><span class="grad">Algorithms 机械动画工厂</span></h1>
+        <p>把 Postfix、Binary Search、Hashing、Insertion Sort 分成四个微型动画。</p>
+      </div>
+    </section>
+    
+<section class="lab">
+  <div class="card"><div class="inner">
+    <div class="algo-menu">
+      <button class="algo-tab active" data-algo="postfix">Postfix Stack</button>
+      <button class="algo-tab" data-algo="binary">Binary Search</button>
+      <button class="algo-tab" data-algo="hash">Hashing</button>
+      <button class="algo-tab" data-algo="insert">Insertion Sort</button>
+    </div>
+    <div id="algoContent"></div>
+  </div></div>
+</section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/common.js"></script>
+  <script src="../js/algorithms.js"></script>
+</body>
+</html>
